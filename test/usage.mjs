@@ -4376,6 +4376,32 @@ describe('usage tests', () => {
           '  --baz      BAZ',
         ]);
     });
+    // https://github.com/yargs/yargs/issues/2356
+    it('--help should display hidden options with --show-hidden when strip-dashed parser configuration is set', () => {
+      const r = checkOutput(() =>
+        yargs('--help --show-hidden')
+          .options({
+            foo: {
+              describe: 'bar',
+              type: 'string',
+              hidden: true,
+            },
+          })
+          .parserConfiguration({
+            'strip-dashed': true,
+          })
+          .parse()
+      );
+
+      r.logs[0]
+        .split('\n')
+        .should.deep.equal([
+          'Options:',
+          '  --help     Show help                                                 [boolean]',
+          '  --version  Show version number                                       [boolean]',
+          '  --foo      bar                                                        [string]',
+        ]);
+    });
     it('--help should display all groups (including ones with only hidden options) with --show-hidden', () => {
       const r = checkOutput(
         () =>

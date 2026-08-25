@@ -1,0 +1,53 @@
+{
+  "schema": "swe-verify/plan@1",
+  "id": "the-show-hidden-flag",
+  "intent": "the --show-hidden flag reveals hidden options even when parserConfiguration strip-dashed is enabled",
+  "domain": "fullstack",
+  "scope": {
+    "include": [
+      "lib/usage.ts"
+    ]
+  },
+  "fixture": {
+    "kind": "process",
+    "language": "ts",
+    "program": "swe-verify-repro.mjs",
+    "args": [],
+    "awaitExit": true
+  },
+  "steps": [],
+  "assertions": [
+    {
+      "id": "a1",
+      "kind": "terminal-match",
+      "afterStep": 0,
+      "expect": {
+        "contains": "ASSERT_OK",
+        "absent": "ASSERT_FAIL"
+      }
+    }
+  ],
+  "record": {
+    "terminal": {
+      "steps": [
+        {
+          "caption": "the fix in lib/usage.ts",
+          "command": "git show 08433cd -- lib/usage.ts"
+        },
+        {
+          "caption": "the regression test in test/usage.mjs",
+          "command": "git show 08433cd -- test/usage.mjs"
+        },
+        {
+          "caption": "the fixture: --show-hidden now reveals --foo under strip-dashed",
+          "command": "node swe-verify-repro.mjs"
+        },
+        {
+          "caption": "full existing suite still passes (840 tests, unfiltered)",
+          "command": "npx mocha --enable-source-maps ./test/*.mjs --require ./test/before.mjs --timeout=24000 --check-leaks",
+          "waitMs": 30000
+        }
+      ]
+    }
+  }
+}

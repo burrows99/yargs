@@ -1,0 +1,24 @@
+{
+  "schema": "swe-verify/config@1",
+  "domain": "fullstack",
+  "vcs": "auto",
+  "runner": "local",
+  "artifactStore": "fs",
+  "telemetry": "off",
+  "coverage": {
+    "policy": "all-executable",
+    "defensive": "warn",
+    "waiverCapPct": 10
+  },
+  "scope": {
+    "exclude": [
+      "test/**",
+      "**/*.md",
+      "swe-verify-repro.mjs"
+    ]
+  },
+  "budgets": {
+    "runMs": 120000,
+    "maxProbes": 500
+  }
+}
