@@ -609,9 +609,16 @@ export function usage(yargs: YargsInstance, shim: PlatformShim) {
   }
 
   function filterHiddenOptions(key: string) {
+    const showHiddenOpt = yargs.getOptions().showHiddenOpt;
+    const argv = (yargs.parsed as DetailedArguments).argv;
     return (
       yargs.getOptions().hiddenOptions.indexOf(key) < 0 ||
-      (yargs.parsed as DetailedArguments).argv[yargs.getOptions().showHiddenOpt]
+      argv[showHiddenOpt] ||
+      // When strip-dashed is true, argv no longer carries the dashed key
+      // (e.g. 'show-hidden'), only its camelCase form. Addresses:
+      // https://github.com/yargs/yargs/issues/2356
+      (yargs.getInternalMethods().getParserConfiguration()['strip-dashed'] &&
+        argv[shim.Parser.camelCase(showHiddenOpt)])
     );
   }
 
