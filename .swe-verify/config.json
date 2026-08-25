@@ -13,7 +13,8 @@
   "scope": {
     "exclude": [
       "test/**",
-      "**/*.md"
+      "**/*.md",
+      "swe-verify-repro.mjs"
     ]
   },
   "budgets": {

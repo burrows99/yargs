@@ -32,11 +32,15 @@
       "steps": [
         {
           "caption": "the fix in lib/usage.ts",
-          "command": "git show HEAD -- lib/usage.ts"
+          "command": "git show 08433cd -- lib/usage.ts"
         },
         {
           "caption": "the regression test in test/usage.mjs",
-          "command": "git show HEAD -- test/usage.mjs"
+          "command": "git show 08433cd -- test/usage.mjs"
+        },
+        {
+          "caption": "the fixture: --show-hidden now reveals --foo under strip-dashed",
+          "command": "node swe-verify-repro.mjs"
         },
         {
           "caption": "full existing suite still passes (840 tests, unfiltered)",
